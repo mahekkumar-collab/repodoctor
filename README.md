@@ -171,13 +171,13 @@ jobs:
   repodoctor:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: mahekkumar-collab/repodoctor@v1
         with:
           min-score: 80
           quiet: true
           output: repodoctor-report.md
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: repodoctor-report
