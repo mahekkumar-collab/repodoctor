@@ -1,0 +1,72 @@
+{
+  "name": "repodoctor",
+  "version": "1.0.0",
+  "description": "Audit any repository's open-source health: 37 zero-config checks, a 0–100 score, and concrete fixes.",
+  "keywords": [
+    "open-source",
+    "repository",
+    "audit",
+    "healthcheck",
+    "maintainer",
+    "cli",
+    "github-action",
+    "documentation",
+    "oss"
+  ],
+  "license": "MIT",
+  "author": "Mahek Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mahekkumar-collab/repodoctor.git"
+  },
+  "homepage": "https://github.com/mahekkumar-collab/repodoctor#readme",
+  "bugs": {
+    "url": "https://github.com/mahekkumar-collab/repodoctor/issues"
+  },
+  "type": "module",
+  "bin": {
+    "repodoctor": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "action.yml",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run test && npm run build",
+    "docs:checks": "node scripts/generate-checks-doc.mjs",
+    "prepublishOnly": "npm run verify",
+    "doctor": "node dist/cli.js .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "prettier": "^3.10.3",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

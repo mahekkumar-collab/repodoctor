@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/mahekkumar-collab/repodoctor/security/advisories/new
+    about: Please report vulnerabilities privately instead of opening a public issue.
+  - name: Check documentation
+    url: https://github.com/mahekkumar-collab/repodoctor#readme
+    about: Usage, configuration, scoring rules, and the full list of checks.

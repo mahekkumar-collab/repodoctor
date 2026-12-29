@@ -1,0 +1,50 @@
+name: repodoctor
+description: Audit your repository's open-source health and fail CI when the score drops below a threshold.
+author: Mahek Kumar
+branding:
+  icon: activity
+  color: green
+
+inputs:
+  path:
+    description: Repository directory to audit, relative to the workspace.
+    required: false
+    default: '.'
+  min-score:
+    description: Minimum overall score (0–100) required to pass. Use 0 to report without failing.
+    required: false
+    default: '70'
+  output:
+    description: Optional file path (relative to the workspace) for a Markdown report.
+    required: false
+    default: ''
+  version:
+    description: repodoctor version to run through npx.
+    required: false
+    default: '1'
+  quiet:
+    description: Only show failed and warned checks in the workflow log.
+    required: false
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - name: Run repodoctor
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_MIN_SCORE: ${{ inputs.min-score }}
+        INPUT_OUTPUT: ${{ inputs.output }}
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_QUIET: ${{ inputs.quiet }}
+      run: |
+        set -euo pipefail
+        args=("$INPUT_PATH" "--min-score" "$INPUT_MIN_SCORE" "--no-color")
+        if [ -n "$INPUT_OUTPUT" ]; then
+          args+=("--markdown" "--output" "$INPUT_OUTPUT")
+        fi
+        if [ "$INPUT_QUIET" = "true" ]; then
+          args+=("--quiet")
+        fi
+        npx --yes "repodoctor@${INPUT_VERSION}" "${args[@]}"
